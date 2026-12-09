@@ -331,9 +331,6 @@
                 </div>
             </div>
 
-            {{-- ============================================================
-         SECTION 6 — OTHER SUGGESTIONS
-         ============================================================ --}}
             <section class="chk-suggests">
                 <div class="section__head">
                     <div>
