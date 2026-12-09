@@ -1,0 +1,270 @@
+/* ============================================================
+   PAGE: SYSTEM (404, 500, maintenance, coming soon)
+   ============================================================ */
+
+.sys-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: var(--bg-900);
+  position: relative;
+  overflow: hidden;
+}
+
+.sys-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 20%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 20%, transparent 80%);
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.sys-shell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(700px 400px at 20% 10%, var(--sys-glow-a, rgba(182, 255, 60, 0.06)), transparent 60%),
+    radial-gradient(600px 400px at 90% 90%, var(--sys-glow-b, rgba(96, 165, 250, 0.04)), transparent 60%);
+  pointer-events: none;
+}
+
+.sys-nav {
+  position: relative;
+  z-index: 1;
+  padding: var(--space-5) var(--space-5);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.sys-main {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  padding: var(--space-6) var(--space-5);
+}
+
+.sys-card {
+  width: 100%;
+  max-width: 720px;
+  text-align: center;
+}
+
+.sys-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-accent);
+  background: var(--accent-dim);
+  color: var(--accent);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-5);
+}
+
+.sys-eyebrow--warning {
+  border-color: rgba(251, 191, 36, 0.35);
+  background: rgba(251, 191, 36, 0.1);
+  color: var(--status-warning);
+}
+
+.sys-eyebrow--danger {
+  border-color: rgba(248, 113, 113, 0.35);
+  background: rgba(248, 113, 113, 0.1);
+  color: var(--status-danger);
+}
+
+/* Big numeral */
+.sys-numeral {
+  font-family: var(--font-display);
+  font-size: clamp(6rem, 18vw, 12rem);
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.06em;
+  line-height: 0.85;
+  color: var(--text-primary);
+  margin-bottom: var(--space-4);
+  position: relative;
+  display: inline-block;
+}
+
+.sys-numeral::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  transform: translateX(-50%);
+  width: 40%;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.sys-numeral--warning::after { background: var(--status-warning); }
+.sys-numeral--danger::after { background: var(--status-danger); }
+
+/* Generic icon for maintenance/coming-soon */
+.sys-icon {
+  display: grid;
+  place-items: center;
+  width: 96px; height: 96px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  color: var(--accent);
+  margin: 0 auto var(--space-5);
+  position: relative;
+}
+
+.sys-icon::after {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  border: 1px dashed var(--border-strong);
+  animation: sys-orbit 24s linear infinite;
+}
+
+@keyframes sys-orbit {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sys-icon::after { animation: none; }
+}
+
+.sys-title {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-bottom: var(--space-3);
+}
+
+.sys-desc {
+  color: var(--text-secondary);
+  font-size: var(--fs-md);
+  line-height: var(--lh-snug);
+  max-width: 520px;
+  margin: 0 auto var(--space-6);
+}
+
+.sys-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  justify-content: center;
+  margin-bottom: var(--space-5);
+}
+
+.sys-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  border: 1px solid var(--border-subtle);
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.sys-foot {
+  position: relative;
+  z-index: 1;
+  padding: var(--space-4) var(--space-5);
+  text-align: center;
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* Maintenance-specific: status row with three pulses */
+.sys-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: var(--fw-semibold);
+}
+
+.sys-status__dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--status-warning);
+  box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.15);
+}
+
+.sys-status__dot--pulse {
+  animation: sys-pulse 1.6s infinite;
+}
+
+@keyframes sys-pulse {
+  0%   { box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.15); }
+  50%  { box-shadow: 0 0 0 10px rgba(251, 191, 36, 0.05); }
+  100% { box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.15); }
+}
+
+/* Progress bar for coming soon */
+.sys-progress {
+  max-width: 340px;
+  margin: 0 auto var(--space-4);
+  display: grid;
+  gap: var(--space-2);
+}
+
+.sys-progress__label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: var(--fw-semibold);
+}
+
+.sys-progress__bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--surface-3);
+  overflow: hidden;
+  position: relative;
+}
+
+.sys-progress__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--accent);
+  border-radius: 3px;
+}
+
+/* Retry button cooldown state */
+.sys-actions .btn[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .sys-actions { flex-direction: column; align-items: stretch; }
+  .sys-actions .btn { width: 100%; }
+  .sys-numeral { font-size: clamp(5rem, 24vw, 8rem); }
+}
