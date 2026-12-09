@@ -1,4 +1,3 @@
-{{-- resources/views/pages/checker/index.blade.php --}}
 @extends('layouts.app')
 
 @section('title', 'Can I Run It? — RigMatch.gg')
@@ -14,10 +13,6 @@
 @endpush
 
 @section('content')
-
-    {{-- ============================================================
-     SECTION 1 — INTRO
-     ============================================================ --}}
     <section class="chk-hero">
         <div class="container">
             <div class="chk-hero__inner">
