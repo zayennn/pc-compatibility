@@ -117,24 +117,78 @@ export function initPasswordStrength() {
   });
 }
 
-/* ---------- Toasts ---------- */
+
+/* ---------- Toast Notifications ---------- */
 export function initToasts() {
   let stack = document.querySelector(".toast-stack");
+
   if (!stack) {
     stack = document.createElement("div");
     stack.className = "toast-stack";
+    stack.setAttribute("aria-live", "polite");
+    stack.setAttribute("aria-atomic", "false");
     document.body.appendChild(stack);
   }
 
-  window.showToast = (message, type = "success") => {
+  window.showToast = (message, type = "success", duration = 4000) => {
+    if (!message) return;
+
+    const allowedTypes = ["success", "error", "warning", "info"];
+
+    if (!allowedTypes.includes(type)) {
+      type = "info";
+    }
+
     const toast = document.createElement("div");
     toast.className = `toast toast--${type}`;
-    toast.innerHTML = `<span>${message}</span><button class="toast__close" aria-label="Dismiss">×</button>`;
+    toast.setAttribute("role", type === "error" ? "alert" : "status");
+
+    const content = document.createElement("span");
+    content.className = "toast__message";
+    content.textContent = message;
+
+    const closeButton = document.createElement("button");
+    closeButton.className = "toast__close";
+    closeButton.type = "button";
+    closeButton.setAttribute("aria-label", "Dismiss notification");
+    closeButton.textContent = "×";
+
+    toast.append(content, closeButton);
     stack.appendChild(toast);
-    const remove = () => toast.remove();
-    toast.querySelector(".toast__close").addEventListener("click", remove);
-    setTimeout(remove, 4000);
+
+    let timeout;
+
+    const remove = () => {
+      clearTimeout(timeout);
+      toast.classList.add("is-removing");
+
+      toast.addEventListener("transitionend", () => {
+        toast.remove();
+      }, { once: true });
+
+      // Fallback kalau transition tidak berjalan.
+      setTimeout(() => toast.remove(), 300);
+    };
+
+    closeButton.addEventListener("click", remove);
+
+    timeout = setTimeout(remove, duration);
+
+    return toast;
   };
+
+  const flashMessages = window.flashMessages || {};
+
+  ["success", "error", "warning", "info"].forEach((type) => {
+    const message = flashMessages[type];
+    if (typeof message === "string" && message.trim()) {
+      window.showToast(message, type);
+    }
+  });
+
+  if (Array.isArray(flashMessages.errors) && flashMessages.errors.length) {
+    window.showToast(flashMessages.errors.join(" "), "error");
+  }
 }
 
 /* ---------- Visual-only form validation ---------- */

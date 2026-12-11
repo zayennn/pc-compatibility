@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 
 // =====================================================
@@ -39,50 +40,59 @@ Route::view('/preview-500', 'errors.500')
 
 
 // =====================================================
-// AUTH PAGES
+// GUEST ROUTES
+// Only accessible when NOT logged in
 // =====================================================
 
-Route::view('/login', 'pages.auth.login')
-    ->name('login');
+Route::middleware('guest')->group(function () {
+    // Login
+    Route::get('/login', [AuthController::class, 'showLogin'])
+        ->name('login');
+    Route::post('/login', [AuthController::class, 'login'])
+        ->name('login.store');
+    // Register
+    Route::get('/register', [AuthController::class, 'showRegister'])
+        ->name('register');
+    Route::post('/register', [AuthController::class, 'register'])
+        ->name('register.store');
+    // Password reset placeholders
+    Route::view('/forgot-password', 'pages.auth.forgot-password')
+        ->name('password.request');
+    Route::view('/reset-password', 'pages.auth.reset-password')
+        ->name('password.reset');
+});
 
-Route::view('/register', 'pages.auth.register')
-    ->name('register');
 
-Route::view('/forgot-password', 'pages.auth.forgot-password')
-    ->name('password.request');
+// =====================================================
+// AUTHENTICATED ROUTES
+// =====================================================
 
-Route::view('/reset-password', 'pages.auth.reset-password')
-    ->name('password.reset');
-
-Route::view('/verify-email', 'pages.auth.verify-email')
-    ->name('verification.notice');
+Route::middleware('auth')->group(function () {
+    // Logout
+    Route::post('/logout', [AuthController::class, 'logout'])
+        ->name('logout');
+});
 
 
 // =====================================================
 // USER DASHBOARD
-// Login required + user/admin role
+// User and Admin can access
 // =====================================================
 
 Route::prefix('dashboard')
     ->name('dashboard.')
     ->middleware(['auth', 'role:user,admin'])
     ->group(function () {
-
         Route::view('/', 'pages.dashboard.index')
             ->name('index');
-
         Route::view('/my-pc', 'pages.dashboard.my-pc')
             ->name('my-pc');
-
         Route::view('/saved-games', 'pages.dashboard.saved-games')
             ->name('saved-games');
-
         Route::view('/history', 'pages.dashboard.history')
             ->name('history');
-
         Route::view('/profile', 'pages.dashboard.profile')
             ->name('profile');
-
         Route::view('/settings', 'pages.dashboard.settings')
             ->name('settings');
     });
@@ -90,14 +100,17 @@ Route::prefix('dashboard')
 
 // =====================================================
 // ADMIN AREA
-// Login required + admin role only
+// Admin only
 // =====================================================
 
 Route::prefix('admin')
     ->name('admin.')
     ->middleware(['auth', 'role:admin'])
     ->group(function () {
-        Route::get('/', function () {
-            return 'Admin area - authentication successful.';
-        })->name('index');
+        Route::view('/', 'pages.admin.index')->name('index');
+        Route::view('/users', 'pages.admin.users')->name('users');
+        Route::view('/games', 'pages.admin.games')->name('games');
+        Route::view('/hardware', 'pages.admin.hardware')->name('hardware');
+        Route::view('/reports', 'pages.admin.reports')->name('reports');
+        Route::view('/system', 'pages.admin.system')->name('system');
     });

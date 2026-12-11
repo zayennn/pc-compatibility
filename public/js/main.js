@@ -24,6 +24,7 @@ import { initAuth } from "./auth.js";
 import { initDashboard } from "./dashboard.js";
 import { initInfo } from "./info.js";
 import { initSystem } from "./system.js";
+import { initAdmin } from "./admin.js";
 
 if (document.querySelector("[data-page='home']")) {
   initHome();
@@ -51,6 +52,9 @@ if (document.querySelector("[data-page^='info-']")) {
 }
 if (document.body.dataset.page === 'system') {
   initSystem();
+}
+if (document.body.dataset.page === 'admin') {
+  initAdmin();
 }
 
 document.addEventListener("DOMContentLoaded", () => {

@@ -42,8 +42,8 @@
         <p class="auth-card__subtitle">It's free, no credit card, and you can save your PC specs right after.</p>
     </header>
 
-    <form class="auth-form" data-auth-form
-        data-success-message="Registration is a frontend prototype — no account was created.">
+    <form class="auth-form" method="POST" action="{{ route('register.store') }}">
+        @csrf
         <div class="auth-card__field">
             <label class="auth-label" for="username">Username</label>
             <div class="field auth-field" style="display:block;">
@@ -101,7 +101,7 @@
             <label class="auth-label" for="password_confirm">Confirm password</label>
             <div class="field auth-field" style="display:block;">
                 <div class="auth-input-group">
-                    <input class="input" id="password_confirm" name="password_confirm" type="password"
+                    <input class="input" id="password_confirm" name="password_confirmation" type="password"
                         placeholder="Repeat your password" autocomplete="new-password" required data-match="password" />
                     <button type="button" class="auth-input-group__toggle" data-toggle-pw="password_confirm"
                         aria-label="Show password" aria-pressed="false">

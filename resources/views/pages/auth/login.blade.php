@@ -44,8 +44,8 @@
         <p class="auth-card__subtitle">Sign in to save your PC specs and check compatibility faster.</p>
     </header>
 
-    <form class="auth-form" data-auth-form
-        data-success-message="Sign-in is a frontend prototype — no authentication happens.">
+    <form class="auth-form" method="POST" action="{{ route('login.store') }}">
+        @csrf
         <div class="auth-card__field">
             <label class="auth-label" for="email">Email</label>
             <div class="field auth-field" style="display:block;">
@@ -86,7 +86,7 @@
 
         <div class="auth-row">
             <label class="checkbox">
-                <input type="checkbox" name="remember" value="1" />
+                <input type="checkbox" name="remember" value="1">
                 Remember me on this device
             </label>
         </div>
