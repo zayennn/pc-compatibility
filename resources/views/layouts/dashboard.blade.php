@@ -1,3 +1,8 @@
+<?php
+$name = auth()->user()->name;
+$initial = Str::of($name)->explode(' ')->map(fn($kata) => Str::substr($kata, 0, 1))->join('');
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -41,10 +46,10 @@
 
             <div class="dash-sidebar__footer">
                 <div class="dash-sidebar__user">
-                    <div class="dash-avatar" aria-hidden="true">PW</div>
+                    <div class="dash-avatar" aria-hidden="true">{{ $initial }}</div>
                     <div class="dash-sidebar__user-meta">
-                        <div class="dash-sidebar__user-name">Player One</div>
-                        <div class="dash-sidebar__user-email">player@example.com</div>
+                        <div class="dash-sidebar__user-name">{{ auth()->user()->name }}</div>
+                        <div class="dash-sidebar__user-email">{{ auth()->user()->email }}</div>
                     </div>
                 </div>
                 <a href="/" class="dash-sidebar__exit">
@@ -88,8 +93,8 @@
                     @yield('dashboard_header_actions')
                     <div class="dropdown dash-topbar__account">
                         <button class="dropdown__trigger dash-account-trigger" type="button">
-                            <span class="dash-avatar dash-avatar--sm" aria-hidden="true">PW</span>
-                            <span class="dash-account-trigger__name">Player One</span>
+                            <span class="dash-avatar dash-avatar--sm" aria-hidden="true">{{ $initial }}</span>
+                            <span class="dash-account-trigger__name">{{ auth()->user()->name }}</span>
                             <svg class="dropdown__chevron" width="12" height="12" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="m6 9 6 6 6-6" />
@@ -102,6 +107,19 @@
                             <a href="{{ route('dashboard.history') }}" class="dropdown__item">Check history</a>
                             <div class="dropdown__divider"></div>
                             <a href="/" class="dropdown__item">Back to site</a>
+                            @auth
+                                <form method="POST" action="{{ url('/logout') }}" style="margin:0;">
+                                    @csrf
+                                    <button type="submit" class="dropdown__item dropdown__item--danger" role="menuitem">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                                            <path d="m16 17 5-5-5-5M21 12H9" />
+                                        </svg>
+                                        Sign out
+                                    </button>
+                                </form>
+                            @endauth
                         </div>
                     </div>
                 </div>
@@ -123,6 +141,18 @@
 
     </div>
 
+
+    <script>
+        window.flashMessages =
+            {{ Js::from([
+                'success' => session('success'),
+                'error' => session('error'),
+                'warning' => session('warning'),
+                'info' => session('info'),
+                'errors' => $errors->all(),
+            ]) }};
+    </script>
+    
     <script type="module" src="{{ asset('js/main.js') }}"></script>
 </body>
 

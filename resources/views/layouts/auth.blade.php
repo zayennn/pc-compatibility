@@ -39,6 +39,16 @@
         </main>
     </div>
 
+    <script>
+        window.flashMessages =
+            {{ Js::from([
+                'success' => session('success'),
+                'error' => session('error'),
+                'warning' => session('warning'),
+                'info' => session('info'),
+                'errors' => $errors->all(),
+            ]) }};
+    </script>
     <script type="module" src="{{ asset('js/main.js') }}"></script>
 </body>
 
