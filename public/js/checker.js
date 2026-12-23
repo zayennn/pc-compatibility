@@ -1,3 +1,5 @@
+import { fetchHardwareCatalog } from './hardware-catalog.js';
+
 /* ============================================================
    CHECKER — game picker, presets, mock compatibility check
    NO REAL COMPATIBILITY IS EVER CALCULATED. The verdict comes
@@ -158,6 +160,10 @@ export function initChecker() {
   const gameSub = root.querySelector('[data-game-sub]');
 
   const pcForm = root.querySelector('[data-pc-form]');
+  const cpuSelect = pcForm.querySelector('[name="cpu"]');
+  const gpuSelect = pcForm.querySelector('[name="gpu"]');
+  const cpuStatus = root.querySelector('[data-cpu-status]');
+  const gpuStatus = root.querySelector('[data-gpu-status]');
   const checkBtn = root.querySelector('[data-check-btn]');
   const presetBtns = [...root.querySelectorAll('[data-preset]')];
 
@@ -174,6 +180,47 @@ export function initChecker() {
 
   let selectedGame = null;
   let activePreset = null;
+
+  const populateHardwareSelect = (select, items, placeholder) => {
+    select.replaceChildren(new Option(placeholder, ''));
+
+    const groups = new Map();
+    items.forEach((item) => {
+      const manufacturer = item.manufacturer || 'Other';
+      if (!groups.has(manufacturer)) {
+        const group = document.createElement('optgroup');
+        group.label = manufacturer;
+        groups.set(manufacturer, group);
+        select.add(group);
+      }
+
+      groups.get(manufacturer).append(new Option(item.name, item.slug));
+    });
+
+    select.disabled = items.length === 0;
+  };
+
+  const loadHardwareSelects = async () => {
+    const requests = [
+      [cpuSelect, cpuStatus, '/api/hardware/cpus', 'processors', 'processor'],
+      [gpuSelect, gpuStatus, '/api/hardware/gpus', 'graphics cards', 'graphics card'],
+    ];
+
+    await Promise.all(requests.map(async ([select, status, endpoint, label, singular]) => {
+      try {
+        const items = await fetchHardwareCatalog(endpoint);
+        populateHardwareSelect(select, items, items.length ? `Choose your ${singular}…` : `No ${label} available`);
+        status.textContent = `${items.length.toLocaleString()} ${label} available.`;
+      } catch (error) {
+        console.error(error);
+        select.replaceChildren(new Option(`Unable to load ${label}`, ''));
+        select.disabled = true;
+        status.textContent = `Failed to load ${label}. Please try again later.`;
+      }
+    }));
+  };
+
+  loadHardwareSelects();
 
   /* ==========================================================
      GAME PICKER
@@ -569,7 +616,10 @@ export function initChecker() {
     },
   };
 
-  const labelFor = (key, val) => LABELS[key]?.[val] || '—';
+  const labelFor = (key, val) => {
+    const select = pcForm.querySelector(`[name="${key}"]`);
+    return select?.selectedOptions[0]?.textContent || LABELS[key]?.[val] || '—';
+  };
 
   const statusBadge = (status, text) => {
     const cls = status === 'pass' ? 'badge--success'

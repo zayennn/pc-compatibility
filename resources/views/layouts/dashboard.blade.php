@@ -154,6 +154,7 @@ $initial = Str::of($name)->explode(' ')->map(fn($kata) => Str::substr($kata, 0, 
     </script>
     
     <script type="module" src="{{ asset('js/main.js') }}"></script>
+    @yield('page_scripts')
 </body>
 
 </html>
