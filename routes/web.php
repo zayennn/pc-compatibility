@@ -19,6 +19,9 @@ Route::get('/games/{slug}', function (string $slug) {
 Route::view('/checker', 'pages.checker.index')
     ->name('checker.index');
 
+Route::redirect('/can-i-run-it', '/checker')
+    ->name('checker.legacy');
+
 Route::view('/compare', 'pages.compare.index')
     ->name('compare.index');
 

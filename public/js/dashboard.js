@@ -64,6 +64,8 @@ function initEditPcModal() {
   const closeBtns = modal.querySelectorAll('[data-modal-close]');
   const form = modal.querySelector('form');
 
+  if (form?.dataset.hardwareCatalog === 'true') return;
+
   openBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       modal.classList.add('is-open');

@@ -132,18 +132,10 @@
                                         Processor (CPU)
                                         <span class="pc-field__hint">Required</span>
                                     </label>
-                                    <select id="pc-cpu" name="cpu" required>
-                                        <option value="">Choose your CPU…</option>
-                                        <optgroup label="AMD">
-                                            <option value="ryzen-5-5600x">AMD Ryzen 5 5600X</option>
-                                            <option value="ryzen-9-6900hx">AMD Ryzen 9 6900HX</option>
-                                        </optgroup>
-                                        <optgroup label="Intel">
-                                            <option value="intel-i5-12400f">Intel Core i5-12400F</option>
-                                            <option value="intel-i7-12700k">Intel Core i7-12700K</option>
-                                            <option value="intel-i9-13900k">Intel Core i9-13900K</option>
-                                        </optgroup>
+                                    <select id="pc-cpu" name="cpu" required disabled>
+                                        <option value="">Loading processors...</option>
                                     </select>
+                                    <small data-cpu-status aria-live="polite">Loading processor catalog...</small>
                                     <span class="pc-field__error">Please select a CPU.</span>
                                 </div>
 
@@ -153,18 +145,10 @@
                                         Graphics card (GPU)
                                         <span class="pc-field__hint">Required</span>
                                     </label>
-                                    <select id="pc-gpu" name="gpu" required>
-                                        <option value="">Choose your GPU…</option>
-                                        <optgroup label="NVIDIA">
-                                            <option value="gtx-1660-super">NVIDIA GeForce GTX 1660 Super</option>
-                                            <option value="rtx-3060">NVIDIA GeForce RTX 3060</option>
-                                            <option value="rtx-4060">NVIDIA GeForce RTX 4060</option>
-                                            <option value="rtx-4070">NVIDIA GeForce RTX 4070</option>
-                                        </optgroup>
-                                        <optgroup label="AMD">
-                                            <option value="rx-6700-xt">AMD Radeon RX 6700 XT</option>
-                                        </optgroup>
+                                    <select id="pc-gpu" name="gpu" required disabled>
+                                        <option value="">Loading graphics cards...</option>
                                     </select>
+                                    <small data-gpu-status aria-live="polite">Loading graphics card catalog...</small>
                                     <span class="pc-field__error">Please select a GPU.</span>
                                 </div>
 

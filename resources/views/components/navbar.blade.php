@@ -24,7 +24,7 @@
         <a href="{{ url('/games') }}"
            class="site-nav__link"
            @if(request()->is('games', 'games/*')) aria-current="page" @endif>Games</a>
-        <a href="{{ url('/can-i-run-it') }}"
+        <a href="{{ route('checker.index') }}"
            class="site-nav__link"
            @if(request()->is('can-i-run-it', 'checker')) aria-current="page" @endif>Compatibility Checker</a>
         <a href="{{ url('/compare') }}"
