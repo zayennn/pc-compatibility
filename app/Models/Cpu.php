@@ -40,4 +40,9 @@ class Cpu extends Model
             'hardware_id'
         )->where('hardware_type', 'cpu');
     }
+
+    public function benchmarkResults(): HasMany
+    {
+        return $this->hasMany(CpuBenchmarkResult::class);
+    }
 }
