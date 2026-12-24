@@ -56,4 +56,9 @@ class Gpu extends Model
             'hardware_id'
         )->where('hardware_type', 'gpu');
     }
+
+    public function benchmarkResults(): HasMany
+    {
+        return $this->hasMany(GpuBenchmarkResult::class);
+    }
 }
